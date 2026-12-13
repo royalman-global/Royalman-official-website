@@ -19,7 +19,7 @@ const BlogDetails = () => {
           <div className="doc" dangerouslySetInnerHTML={{ __html: post.content }} />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <Link to="/blog" className="link">All articles</Link>
-            <ShareButton url={window.location.href} title={post.title} />
+            <ShareButton url={`https://rdc.royalmancloud.com/blog/${post.slug}`} title={post.title} />
           </div>
         </div>
       </div>

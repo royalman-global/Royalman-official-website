@@ -74,22 +74,28 @@ async function chat(req, res, route) {
 }
 
 http.createServer((req, res) => {
+  res.setHeader("strict-transport-security", "max-age=31536000");
+  res.setHeader("x-frame-options", "SAMEORIGIN");
+  res.setHeader("x-content-type-options", "nosniff");
+  res.setHeader("referrer-policy", "strict-origin-when-cross-origin");
+  res.setHeader("permissions-policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("content-security-policy", "frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
   const url = req.url.split("?")[0];
   if (url === "/api/chat" || url.startsWith("/api/chat/")) return chat(req, res, url.slice("/api/chat".length));
   if (req.method !== "GET" && req.method !== "HEAD") return json(res, 405, { error: "method not allowed" });
 
-  // Unknown addresses without a file extension are app pages; missing files are a real 404.
-  const file = files.get(url) || (path.extname(url) ? null : files.get("/index.html"));
+  // Each page was written out by the build. Any other address without a file extension gets the
+  // empty app, which shows "page not found", with a real 404 so Google doesn't list it.
+  const page = files.get(url) || files.get(url.replace(/\/$/, "") + "/index.html");
+  const file = page || (path.extname(url) ? null : files.get("/app.html"));
   if (!file) { res.writeHead(404, { "content-type": "text/plain" }); return res.end("Not found"); }
   const accepts = String(req.headers["accept-encoding"] || "");
   const encoding = file.br && /\bbr\b/.test(accepts) ? "br" : file.gzip && /\bgzip\b/.test(accepts) ? "gzip" : null;
   const body = encoding ? file[encoding] : file.body;
-  res.writeHead(200, {
+  res.writeHead(page ? 200 : 404, {
     "content-type": file.type,
     "content-length": body.length,
     "cache-control": url.startsWith("/assets/") ? "public, max-age=31536000, immutable" : /\.(png|jpg)$/.test(url) ? "public, max-age=86400" : "no-cache",
-    "x-content-type-options": "nosniff",
-    "referrer-policy": "strict-origin-when-cross-origin",
     vary: "accept-encoding",
     ...(encoding ? { "content-encoding": encoding } : {}),
   });

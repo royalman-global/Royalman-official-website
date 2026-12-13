@@ -15,7 +15,7 @@ const popular = ["CAC Business Name registration", "Business email setup", "One-
 
 const HomePage = () => (
   <>
-    <Seo description="Royalman Digital Concept, Abuja: websites, SEO, apps, domains, hosting, CAC registration and our own software products." path="/" />
+    <Seo title="Websites and SEO in Abuja" description="Royalman Digital Concept, Abuja: websites, SEO, apps, domains, hosting, CAC registration and our own software products." path="/" />
     <Switchboard />
     <SeoSection />
     <Doctor />
