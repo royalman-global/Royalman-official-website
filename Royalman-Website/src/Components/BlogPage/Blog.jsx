@@ -10,7 +10,7 @@ const Blog = () => (
       {posts.map((post) => (
         <li key={post.id} className="border-b border-line">
           <Link to={`/blog/${post.slug}`} className="group grid gap-6 py-8 md:grid-cols-[18rem_1fr] md:items-center">
-            <img src={post.image} alt="" loading="lazy" className="h-48 w-full rounded-2xl object-cover" />
+            <img src={post.image.replace("/upload/", "/upload/f_auto,q_auto,w_600/")} alt="" loading="lazy" className="h-48 w-full rounded-2xl object-cover" />
             <div>
               <h2 className="text-2xl font-bold tracking-tight group-hover:text-brandTwo md:text-3xl">{post.title}</h2>
               <p className="mt-3 line-clamp-2 leading-7 text-slate">{plain(post.content)}</p>

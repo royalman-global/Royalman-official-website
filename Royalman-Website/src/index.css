@@ -41,3 +41,16 @@
 .legal p { @apply mb-4 !text-left; }
 .legal ul { @apply mb-4 list-disc pl-6; }
 .legal ol { @apply mb-4 pl-6; }
+
+/* Orange light and rings from the top corner over a fine dot grid. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 65% at 100% 0%, rgba(255, 147, 0, 0.38), transparent 70%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 68px, rgba(255, 255, 255, 0.08) 68px 69px),
+    radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.5px) 0 0 / 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom left, #000 35%, rgba(0, 0, 0, 0.25));
+  mask-image: linear-gradient(to bottom left, #000 35%, rgba(0, 0, 0, 0.25));
+}

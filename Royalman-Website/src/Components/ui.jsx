@@ -1,7 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { ask } from "../Data/contact";
-import Waves from "./Waves";
+import Backdrop from "./Backdrop";
 
 export const Seo = ({ title, description, path }) => (
   <Helmet>
@@ -13,7 +13,7 @@ export const Seo = ({ title, description, path }) => (
 
 export const PageHeader = ({ title, text, children }) => (
   <header className="relative isolate overflow-hidden bg-gradient-to-br from-ink via-brandTwo to-ink text-white">
-    <Waves className="opacity-60" />
+    <Backdrop />
     <div className="wrap relative py-14 md:py-20">
       <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight md:text-6xl">{title}</h1>
       {text && <p className="mt-5 max-w-2xl text-lg leading-8 text-white/85">{text}</p>}

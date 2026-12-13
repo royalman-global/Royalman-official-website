@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { products } from "../../Data/products";
 import { FaCheck } from "react-icons/fa";
-import Waves from "../Waves";
+import Backdrop from "../Backdrop";
 import { ask } from "../../Data/contact";
 
 // The hero is the catalogue: pick a product name, see what it is.
@@ -12,7 +12,7 @@ const Switchboard = () => {
 
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-br from-ink via-brandTwo to-ink text-white">
-      <Waves />
+      <Backdrop />
       <div className="wrap relative pb-16 pt-14 md:pb-24 md:pt-20">
         <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
           Websites, SEO and software that Nigerian businesses run on.

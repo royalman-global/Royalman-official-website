@@ -15,7 +15,7 @@ const BlogDetails = () => {
       <PageHeader title={post.title} text={`${post.author}, ${post.date}`} />
       <div className="wrap py-12">
         <div className="mx-auto max-w-3xl">
-          <img src={post.image} alt="" className="mb-8 w-full rounded-3xl object-cover" />
+          <img src={post.image.replace("/upload/", "/upload/f_auto,q_auto,w_1400/")} alt="" className="mb-8 w-full rounded-3xl object-cover" />
           <div className="doc" dangerouslySetInnerHTML={{ __html: post.content }} />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <Link to="/blog" className="link">All articles</Link>

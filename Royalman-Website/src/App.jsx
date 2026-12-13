@@ -1,17 +1,17 @@
-import React from 'react'
+import React, { lazy } from 'react'
 import {createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom'
 import HomePage from './Pages/HomePage'
 import WebLayout from './Components/Layout/WebLayout'
-import TermsAndConditionPage from './Pages/TermsAndConditionPage'
-import AboutUsPage from './Pages/AboutUsPage'
-import BlogPage from './Pages/BlogPage'
-import BlogDetails from './Components/BlogPage/BlogDetails'
-import PrivacyPolicies from './Pages/PrivacyPolicies'
-import ConfirmationPage from './Pages/ConfirmationPage'
-import ProductsPage from './Pages/ProductsPage'
-import ProductPage from './Pages/ProductPage'
-import ServicesPage from './Pages/ServicesPage'
-import NotFoundPage from './Pages/NotFoundPage'
+const TermsAndConditionPage = lazy(() => import('./Pages/TermsAndConditionPage'))
+const AboutUsPage = lazy(() => import('./Pages/AboutUsPage'))
+const BlogPage = lazy(() => import('./Pages/BlogPage'))
+const BlogDetails = lazy(() => import('./Components/BlogPage/BlogDetails'))
+const PrivacyPolicies = lazy(() => import('./Pages/PrivacyPolicies'))
+const ConfirmationPage = lazy(() => import('./Pages/ConfirmationPage'))
+const ProductsPage = lazy(() => import('./Pages/ProductsPage'))
+const ProductPage = lazy(() => import('./Pages/ProductPage'))
+const ServicesPage = lazy(() => import('./Pages/ServicesPage'))
+const NotFoundPage = lazy(() => import('./Pages/NotFoundPage'))
 
 
 

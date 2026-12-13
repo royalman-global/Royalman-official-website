@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { WHATSAPP_LINK } from "../../Data/contact";
 
-const LOGO = "https://res.cloudinary.com/decwhxo32/image/upload/v1723390784/RoyalmanLogo_vvjuvk.png";
+const LOGO = "/logo.png";
 const links = [["/", "Home"], ["/products", "Products"], ["/services", "Services"], ["/about", "About"], ["/blog", "Blog"]];
 
 const Header = () => {
@@ -18,7 +18,7 @@ const Header = () => {
     <header className="sticky top-0 z-30 border-b border-line bg-white">
       <div className="wrap flex h-16 items-center justify-between">
         <Link to="/" aria-label="Royalman Digital Concept, home">
-          <img src={LOGO} alt="" className="h-10" />
+          <img src={LOGO} alt="" width="71" height="48" className="h-12 w-auto" />
         </Link>
         <nav className="hidden gap-8 md:flex" aria-label="Main">{nav}</nav>
         <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="btn-main !hidden !py-2 md:!inline-flex">WhatsApp us</a>
