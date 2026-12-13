@@ -9,7 +9,8 @@ fs.writeFileSync("dist/app.html", shell);
 
 for (const url of paths) {
   const { html, helmet } = await render(url);
-  const title = helmet.title.toString();
+  // plain <title>: some scanners don't recognise one with attributes
+  const title = helmet.title.toString().replace(/<title[^>]*>/, "<title>");
   const description = helmet.meta.toString();
   const plainTitle = title.replace(/<[^>]*>/g, "");
   const content = description.match(/content="([^"]*)"/)?.[1];
