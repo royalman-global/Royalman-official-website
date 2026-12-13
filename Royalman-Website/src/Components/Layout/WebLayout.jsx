@@ -11,7 +11,7 @@ const WebLayout = () => {
     <>
     <ScrollToTop/>
     <Header/>
-        <Outlet/>
+        <main><Outlet/></main>
         <Footer/>
     </>
   )

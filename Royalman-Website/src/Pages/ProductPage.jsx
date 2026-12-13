@@ -1,10 +1,8 @@
 import React from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { PageHeader, Seo } from "../Components/ui";
 import { products } from "../Data/products";
-import { EMAIL, WHATSAPP_LINK } from "../Data/contact";
-
-const button = "inline-block rounded-lg bg-brandOne text-white font-bold px-6 py-3 hover:bg-brandTwo transition duration-300";
+import { EMAIL, ask } from "../Data/contact";
 
 const ProductPage = () => {
   const { slug } = useParams();
@@ -13,50 +11,52 @@ const ProductPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{`${p.name} | Royalman Digital Concept`}</title>
-        <meta name="description" content={p.tagline} />
-        <link rel="canonical" href={`/products/${p.slug}`} />
-      </Helmet>
-      <div className="bg-gray-950 text-white text-center px-5 pt-32 pb-14">
-        <h1 className="text-3xl lg:text-5xl font-extrabold">{p.name}</h1>
-        <p className="max-w-2xl mx-auto mt-4 mb-6">{p.tagline}</p>
-        <a href={p.site} target="_blank" rel="noreferrer" className={button}>
-          Visit {p.name}
-        </a>
-      </div>
+      <Seo title={p.name} description={p.tagline} path={`/products/${p.slug}`} />
+      <PageHeader title={p.name} text={p.tagline}>
+        <a href={p.download.url} target="_blank" rel="noreferrer" className="btn-main">{p.download.label}</a>
+        {p.site !== p.download.url && <a href={p.site} target="_blank" rel="noreferrer" className="btn-line">Visit website</a>}
+      </PageHeader>
 
-      <div className="max-w-3xl mx-auto px-5 py-10 text-gray-700">
-        <p className="text-lg leading-8">{p.description}</p>
+      <div className="wrap grid gap-12 py-12 md:py-20 lg:grid-cols-[2fr_1fr]">
+        <div>
+          <p className="max-w-2xl text-xl leading-9">{p.description}</p>
+          <h2 className="mt-14 text-3xl font-bold tracking-tight">How to use it</h2>
+          {p.tutorials.map((t) => (
+            <section key={t.title} className="mt-8">
+              <h3 className="mb-4 text-xl font-bold">{t.title}</h3>
+              <ol className="max-w-2xl border-t border-ink">
+                {t.steps.map((s, i) => (
+                  <li key={s} className="flex gap-5 border-b border-line py-3 leading-7">
+                    <span className="w-6 shrink-0 font-display text-xl font-extrabold text-brandOne">{i + 1}</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
 
-        <h2 className="text-2xl font-bold text-brandTwo mt-10 mb-3">What you get</h2>
-        <ul className="list-disc pl-6 space-y-1">
-          {p.services.map((s) => <li key={s}>{s}</li>)}
-        </ul>
-
-        <h2 className="text-2xl font-bold text-brandTwo mt-10 mb-3">Download</h2>
-        <p className="mb-4">{p.download.note}</p>
-        <a href={p.download.url} target="_blank" rel="noreferrer" className={button}>
-          {p.download.label}
-        </a>
-
-        <h2 className="text-2xl font-bold text-brandTwo mt-10 mb-3">How to use it</h2>
-        {p.tutorials.map((t) => (
-          <div key={t.title} className="mb-6">
-            <h3 className="text-lg font-bold mb-2">{t.title}</h3>
-            <ol className="list-decimal pl-6 space-y-1">
-              {t.steps.map((s) => <li key={s}>{s}</li>)}
-            </ol>
+        <aside className="space-y-8 self-start rounded-3xl bg-paper p-7">
+          <div>
+            <h2 className="text-xl font-bold">What you get</h2>
+            <ul className="mt-4 space-y-3">
+              {p.services.map((s) => <li key={s} className="flex gap-3"><span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 bg-brandOne" />{s}</li>)}
+            </ul>
           </div>
-        ))}
-
-        <p className="mt-10 border-t pt-6">
-          Need help? <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="text-brandTwo font-bold underline">WhatsApp us</a>
-          {" "}or email <a href={`mailto:${EMAIL}`} className="text-brandTwo underline">{EMAIL}</a>.
-          {p.help && <> You can also visit the <a href={p.help} target="_blank" rel="noreferrer" className="text-brandTwo underline">{p.name} help page</a>.</>}
-        </p>
-        <p className="mt-4"><Link to="/products" className="text-brandTwo underline">See all products</Link></p>
+          <div>
+            <h2 className="text-xl font-bold">Download</h2>
+            <p className="mt-2 text-slate">{p.download.note}</p>
+            <a href={p.download.url} target="_blank" rel="noreferrer" className="btn-blue mt-4">{p.download.label}</a>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold">Need help?</h2>
+            <p className="mt-2"><a className="link" href={ask(`Hello, I need help with ${p.name}.`)} target="_blank" rel="noreferrer">Ask on WhatsApp</a></p>
+            <p className="mt-2 break-all"><a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+            {p.help && <p className="mt-2"><a className="link" href={p.help} target="_blank" rel="noreferrer">Help page</a></p>}
+          </div>
+        </aside>
       </div>
+      <div className="wrap pb-16"><Link to="/products" className="link">See all products</Link></div>
     </>
   );
 };

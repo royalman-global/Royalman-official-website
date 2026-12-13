@@ -1,18 +1,13 @@
-import React from 'react'
-import TermsHero from '../Components/TermsOfService/TermsHero'
-import TermsAndCondition from '../Components/TermsOfService/TermsAndCondition'
-import { Helmet } from 'react-helmet-async'
+import React from "react";
+import TermsAndCondition from "../Components/TermsOfService/TermsAndCondition";
+import { PageHeader, Seo } from "../Components/ui";
 
-const TermsAndConditionPage = () => {
-  return (
-    <>
-    <Helmet>
-    
-    </Helmet>
-    <TermsHero/>
-    <TermsAndCondition/>
-    </>
-  )
-}
+const TermsAndConditionPage = () => (
+  <>
+    <Seo title="Terms of service" description="Terms and conditions of Royalman Digital Concept." path="/termsofservice" />
+    <PageHeader title="Terms of service" />
+    <div className="legal wrap py-12"><TermsAndCondition /></div>
+  </>
+);
 
-export default TermsAndConditionPage
+export default TermsAndConditionPage;

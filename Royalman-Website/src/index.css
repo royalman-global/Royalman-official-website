@@ -2,4 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  a, button, summary { @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brandOne; }
+}
 
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .section { @apply py-16 md:py-24; }
+  .h-section { @apply text-3xl font-bold tracking-tight md:text-5xl; }
+  .lead { @apply mt-4 max-w-2xl text-lg leading-8 text-slate; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-semibold transition-colors; }
+  .btn-main { @apply btn bg-brandOne text-ink hover:bg-ink hover:text-white; }
+  .btn-blue { @apply btn bg-brandTwo text-white hover:bg-ink; }
+  .btn-line { @apply btn border border-current hover:bg-white hover:text-ink; }
+  .link { @apply font-semibold text-brandTwo underline decoration-brandOne decoration-2 underline-offset-4 hover:text-ink; }
+
+  /* Long text: blog posts, terms, privacy */
+  .doc { @apply max-w-3xl leading-8 text-slate; }
+  .doc h1, .doc h2 { @apply mb-3 mt-10 text-2xl font-bold text-ink; }
+  .doc h3, .doc h4 { @apply mb-2 mt-6 text-lg font-bold text-ink; }
+  .doc p { @apply mb-4; }
+  .doc ul { @apply mb-4 list-disc pl-6; }
+  .doc ol { @apply mb-4 list-decimal pl-6; }
+  .doc a { @apply text-brandTwo underline; overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* The terms text carries its own old sizes; bring them in line with the rest of the site. */
+.legal > div { @apply !mt-0 !block; }
+.legal > div > div { @apply !w-full max-w-3xl leading-8 text-slate; }
+.legal h1, .legal h2 { @apply !mb-3 !mt-8 !text-xl !font-bold !leading-7 text-ink; }
+.legal p { @apply mb-4 !text-left; }
+.legal ul { @apply mb-4 list-disc pl-6; }
+.legal ol { @apply mb-4 pl-6; }

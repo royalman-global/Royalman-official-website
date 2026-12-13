@@ -2,26 +2,20 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { products } from "../Data/products";
 
+// Full-width rows, one per product, with its direct link.
 const ProductCards = () => (
-  <div className="w-full px-5 md:px-10 lg:px-20 py-12">
-    <h2 className="text-center text-2xl lg:text-4xl font-bold text-gray-700 mb-8">
-      Our Products and Services
-    </h2>
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-      {products.map((p) => (
-        <div key={p.slug} className="flex flex-col rounded-xl shadow-lg border p-6">
-          <h3 className="text-xl font-bold text-brandTwo">{p.name}</h3>
-          <p className="text-gray-700 mt-2 mb-5 flex-1">{p.tagline}</p>
-          <Link
-            to={`/products/${p.slug}`}
-            className="self-start rounded-lg bg-brandOne text-white font-bold px-5 py-2 hover:bg-brandTwo transition duration-300"
-          >
-            Details and tutorials
-          </Link>
+  <ul className="border-t border-ink">
+    {products.map((p) => (
+      <li key={p.slug} className="grid gap-5 border-b border-line py-8 md:grid-cols-[1fr_1.5fr_14rem] md:items-center">
+        <h2 className="text-3xl font-bold tracking-tight"><Link to={`/products/${p.slug}`} className="hover:text-brandTwo">{p.name}</Link></h2>
+        <p className="text-lg leading-8 text-slate">{p.description}</p>
+        <div className="flex flex-wrap gap-3 md:flex-col">
+          <a href={p.download.url} target="_blank" rel="noreferrer" className="btn-main">{p.download.label}</a>
+          <Link to={`/products/${p.slug}`} className="btn border border-ink hover:bg-ink hover:text-white">How to use it</Link>
         </div>
-      ))}
-    </div>
-  </div>
+      </li>
+    ))}
+  </ul>
 );
 
 export default ProductCards;

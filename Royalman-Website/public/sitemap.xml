@@ -42,11 +42,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rdc.royalmancloud.com/consultationconfirmed</loc>
-    <lastmod>2024-09-05T17:22:00+01:00</lastmod>
-    <priority>1.0</priority>
-  </url>
-  <url>
     <loc>https://rdc.royalmancloud.com/products</loc>
     <priority>0.9</priority>
   </url>
@@ -68,6 +63,14 @@
   </url>
   <url>
     <loc>https://rdc.royalmancloud.com/products/royal-vpn</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rdc.royalmancloud.com/services</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rdc.royalmancloud.com/products/fraudshield</loc>
     <priority>0.9</priority>
   </url>
 </urlset>

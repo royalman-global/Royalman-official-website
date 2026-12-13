@@ -1,117 +1,49 @@
 import React from "react";
-import {
-  FaWhatsapp,
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedin,
-} from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import { MdEmail } from "react-icons/md";
-import { IoPeopleOutline } from "react-icons/io5";
 import { Link } from "react-router-dom";
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+import { products } from "../../Data/products";
 import { EMAIL, WHATSAPP_DISPLAY, WHATSAPP_LINK } from "../../Data/contact";
 
-const Footer = () => {
-  return (
-    <div className="w-full">
-      <div className="relative h-[150vh] lg:h-[80vh] w-full bg-footer bg-cover">
-        <div className="h-full w-full absolute flex-wrap bg-black bg-opacity-85 flex lg:justify-between items-center justify-center">
-          <div className="h-[400px] lg:h-[60%] w-[300px] flex flex-col items-center justify-between">
-            <div>
-              <img
-                src="https://res.cloudinary.com/decwhxo32/image/upload/v1723390784/RoyalmanLogo_vvjuvk.png"
-                alt="Royalman Logo"
-                className="h-[100px]"
-              />
-            </div>
-            <p className="text-center text-[22px] text-white mb-5">
-              Quality and Affordable Web Development For You.
-            </p>
-            <p className="text-white text-[18px] mb-6">
-              Contact Us And Let's Get Started
-            </p>
-            <div className="h-[80px] w-[80%] flex text-[25px] justify-between items-center text-brandOne">
-              <Link to={WHATSAPP_LINK} target="blank">
-                <FaWhatsapp />
-              </Link>
-              <Link
-                to="https://www.facebook.com/profile.php?id=61563814688772"
-                target="blank"
-              >
-                <FaFacebookF />
-              </Link>
-              <Link
-                to="https://www.linkedin.com/in/royalman-digital-concept-885514322?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-                target="blank"
-              >
-                <FaLinkedin />
-              </Link>
-              <Link
-                to="https://www.instagram.com/royalmandigital/"
-                target="blank"
-              >
-                <FaInstagram />
-              </Link>
-              <Link to="https://twitter.com/royalmanglobal" target="blank">
-                <FaXTwitter />
-              </Link>
-            </div>
-            <Link to="/products" className="text-brandOne hover:text-brandTwo mt-7">
-              Products and Services
-            </Link>
-            <Link
-              to="/termsofservice"
-              className="text-[18px] text-brandOne hover:text-brandTwo mt-7"
-            >
-              Term of Service
-            </Link>
-            <Link
-              to="/privacypolicy"
-              className="text-brandOne hover:text-brandTwo"
-            >
-              Privacy Policy
-            </Link>
-          </div>
-          <div className="h-[250px] lg:h-[60%] w-[300px] flex flex-col items-center justify-between">
-            <p className="text-[20px] text-white">Get in Touch</p>
-            <a href={`mailto:${EMAIL}`} className="flex items-center text-white hover:text-brandOne">
-              <MdEmail className="text-brandOne text-[35px] mr-3" />
-              {EMAIL}
-            </a>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="flex items-center text-white hover:text-brandOne">
-              <FaWhatsapp className="text-brandOne text-[35px] mr-3" />
-              WhatsApp: {WHATSAPP_DISPLAY}
-            </a>
-            <button className="flex items-center justify-center h-[40px] w-[180px] bg-brandOne font-bold">
-              <IoPeopleOutline className="text-brandTwo mr-4 text-[25px]" />
-              Refer & Earn
-            </button>
-          </div>
-          <div className="lg:h-[60%] h-[250px] w-[300px] flex flex-col items-center">
-            <p className="text-[30px] text-center leading-8 mb-7 text-white">
-              Subscribe to Our Newsletter
-            </p>
-            <label htmlFor="email" className="text-white">
-              Email address:
-            </label>
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="h-[40px] w-[80%] rounded-xl outline-none pl-5"
-            />
-            <button className="h-[40px] w-[150px] bg-brandOne mt-7 rounded-xl text-[20px]">
-              Subscribe
-            </button>
-          </div>
+const social = [
+  ["Facebook", "https://www.facebook.com/profile.php?id=61563814688772", FaFacebookF],
+  ["LinkedIn", "https://www.linkedin.com/in/royalman-digital-concept-885514322", FaLinkedin],
+  ["Instagram", "https://www.instagram.com/royalmandigital/", FaInstagram],
+  ["X", "https://twitter.com/royalmanglobal", FaXTwitter],
+];
+const company = [["/services", "Services and prices"], ["/about", "About us"], ["/blog", "Blog"], ["/termsofservice", "Terms of service"], ["/privacypolicy", "Privacy policy"]];
+const a = "text-white/75 hover:text-brandOne";
+
+const Footer = () => (
+  <footer className="bg-ink text-white">
+    <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p className="font-display text-2xl font-bold">Royalman Digital Concept</p>
+        <p className="mt-3 text-white/75">Software and websites for Nigerian businesses. Abuja, Nigeria. CAC BN 8040965.</p>
+      </div>
+      <div>
+        <h2 className="mb-4 font-bold">Products</h2>
+        <ul className="space-y-2">
+          {products.map((p) => <li key={p.slug}><Link className={a} to={`/products/${p.slug}`}>{p.name}</Link></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 className="mb-4 font-bold">Company</h2>
+        <ul className="space-y-2">
+          {company.map(([to, label]) => <li key={to}><Link className={a} to={to}>{label}</Link></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 className="mb-4 font-bold">Get in touch</h2>
+        <p><a className={`${a} inline-flex items-center gap-2`} href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><FaWhatsapp />WhatsApp {WHATSAPP_DISPLAY}</a></p>
+        <p className="mt-2 break-all"><a className={a} href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <div className="mt-5 flex gap-4 text-xl">
+          {social.map(([label, url, Icon]) => <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} className={a}><Icon /></a>)}
         </div>
       </div>
-      <div className="w-full bg-gray-950 text-white py-4 text-center">
-        <p className="text-[16px] lg:text-[18px]">
-          © 2024 Royalman Digital Concept. All Rights Reserved.
-        </p>
-      </div>
     </div>
-  );
-};
+    <p className="border-t border-white/15 py-5 text-center text-sm text-white/60">© {new Date().getFullYear()} Royalman Digital Concept. All rights reserved.</p>
+  </footer>
+);
 
 export default Footer;

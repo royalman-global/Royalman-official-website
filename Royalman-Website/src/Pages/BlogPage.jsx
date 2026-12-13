@@ -1,20 +1,13 @@
-import React from 'react'
-import Blog from '../Components/BlogPage/Blog'
-import BlogHero from '../Components/BlogPage/BlogHero'
-import { Helmet } from 'react-helmet-async'
+import React from "react";
+import Blog from "../Components/BlogPage/Blog";
+import { PageHeader, Seo } from "../Components/ui";
 
-const BlogPage = () => {
-  return (
-    <div>
-      <Helmet>
-        <title>Royalman Blog</title>
-        <meta name="description" content='Royalman blogs' />
-        <link rel="canonical" href= '/blog/'/>
-      </Helmet>
-        <BlogHero/>
-        <Blog/>
-    </div>
-  )
-}
+const BlogPage = () => (
+  <>
+    <Seo title="Blog" description="Articles from Royalman Digital Concept about websites and doing business online." path="/blog" />
+    <PageHeader title="Blog" text="Articles about websites and doing business online." />
+    <Blog />
+  </>
+);
 
-export default BlogPage
+export default BlogPage;

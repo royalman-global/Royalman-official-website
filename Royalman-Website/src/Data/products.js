@@ -211,4 +211,16 @@ export const products = [
       },
     ],
   },
+  {
+    slug: "fraudshield",
+    name: "FraudShield AI",
+    site: "https://www.fraudshield.com.ng",
+    tagline: "Fraud monitoring for payment transactions.",
+    description: "FraudShield AI helps a business watch its payment transactions for fraud. Transactions are scored for risk, and your team reviews the suspicious ones as cases.",
+    services: ["Transaction feed and case management", "Rules engine with risk scores", "Reports and an audit log", "Organisation sign-in for your team"],
+    download: { note: "FraudShield works in your web browser. Sign in or create an account to start.", label: "Open FraudShield", url: "https://www.fraudshield.com.ng" },
+    tutorials: [
+      { title: "Get started", steps: ["Open fraudshield.com.ng and create an account for your organisation.", "Open Overview to see recent transactions and their risk.", "Open a flagged transaction and review it as a case.", "Adjust the rules to match how your business takes payments."] },
+    ],
+  },
 ];
