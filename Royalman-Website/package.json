@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "generate-sitemap": "sitemap-generator-cli https://www.royalmandigitalconcept.com -o public/sitemap.xml"
+    "generate-sitemap": "sitemap-generator-cli https://rdc.royalmancloud.com -o public/sitemap.xml"
   },
   "dependencies": {
     "@typeform/embed": "^5.1.0",

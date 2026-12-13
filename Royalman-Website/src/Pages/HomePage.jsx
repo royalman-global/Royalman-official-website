@@ -12,6 +12,7 @@ import ProcessSteps from '../Components/LandingPage/Steps'
 import MoneyBackGuarantee from '../Components/LandingPage/Guarantee'
 import Packages from '../Components/LandingPage/Packages'
 import FAQ from '../Components/LandingPage/FAQ'
+import ProductCards from '../Components/ProductCards'
 
 // import { Helmet } from 'react-helmet-async'
 
@@ -21,6 +22,7 @@ const HomePage = () => {
     <>
    
     <Hero/>
+    <ProductCards/>
     {/* <WhatWeDo/> */}
     <SuccessStory/>
     <FrustrationsList/>

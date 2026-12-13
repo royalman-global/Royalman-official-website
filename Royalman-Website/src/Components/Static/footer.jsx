@@ -6,10 +6,10 @@ import {
   FaLinkedin,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { IoPeopleOutline } from "react-icons/io5";
 import { Link } from "react-router-dom";
+import { EMAIL, WHATSAPP_DISPLAY, WHATSAPP_LINK } from "../../Data/contact";
 
 const Footer = () => {
   return (
@@ -31,7 +31,7 @@ const Footer = () => {
               Contact Us And Let's Get Started
             </p>
             <div className="h-[80px] w-[80%] flex text-[25px] justify-between items-center text-brandOne">
-              <Link to="https://wa.link/ezfpw2" target="blank">
+              <Link to={WHATSAPP_LINK} target="blank">
                 <FaWhatsapp />
               </Link>
               <Link
@@ -56,6 +56,9 @@ const Footer = () => {
                 <FaXTwitter />
               </Link>
             </div>
+            <Link to="/products" className="text-brandOne hover:text-brandTwo mt-7">
+              Products and Services
+            </Link>
             <Link
               to="/termsofservice"
               className="text-[18px] text-brandOne hover:text-brandTwo mt-7"
@@ -71,19 +74,14 @@ const Footer = () => {
           </div>
           <div className="h-[250px] lg:h-[60%] w-[300px] flex flex-col items-center justify-between">
             <p className="text-[20px] text-white">Get in Touch</p>
-            <p className="flex items-center text-white w-[58%] justify-between">
-              <FaPhoneAlt className="text-brandOne text-[35px] mr-3" />
-              +234 902 990 3813 +234 805 377 4667
-            </p>
-            <p className="flex items-center justify-between w-full text-white ">
-              <MdEmail className="text-brandOne text-[50px] mr-2" />
-              info@royalmandigitalconcept.com royalmandigitalconcept@gmail.com
-              royalmanglobalenterprise@gmail.com
-            </p>
-            <p className="flex items-center w-[70%] text-white justify-between">
-              <FaWhatsapp className="text-brandOne" />
-              Message us on Whatsapp
-            </p>
+            <a href={`mailto:${EMAIL}`} className="flex items-center text-white hover:text-brandOne">
+              <MdEmail className="text-brandOne text-[35px] mr-3" />
+              {EMAIL}
+            </a>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="flex items-center text-white hover:text-brandOne">
+              <FaWhatsapp className="text-brandOne text-[35px] mr-3" />
+              WhatsApp: {WHATSAPP_DISPLAY}
+            </a>
             <button className="flex items-center justify-center h-[40px] w-[180px] bg-brandOne font-bold">
               <IoPeopleOutline className="text-brandTwo mr-4 text-[25px]" />
               Refer & Earn

@@ -5,12 +5,12 @@ import { FaQuestionCircle, FaCheckCircle, FaClock, FaRegSmile, FaMobileAlt } fro
 const faqs = [
   {
     question: "What’s included in the packages?",
-    answer: "Each package offers a range of features to fit different needs. The Essential package includes custom design and basic SEO, the Professional package adds enhanced SEO, blog, and social media integration, while the Premium package includes all Professional features plus advanced SEO, e-commerce functionality, and priority support. For detailed inclusions, please refer to our package descriptions above.",
+    answer: "The One-Page Website (₦35,000) gives you a phone-friendly page with your services, prices, photos, map and WhatsApp button. Get Your Business Online (₦55,000) adds business email, a Google Maps listing and a WhatsApp link with QR code. The School Website (₦150,000) adds online admission, an admin dashboard, news and a gallery.",
     icon: <FaCheckCircle className="text-green-500 text-3xl mb-4" />
   },
   {
     question: "How long does it take to complete a website?",
-    answer: "The timeline for completing a website depends on the package chosen. For the Essential package, it typically takes about 5 days. The Professional package takes around 7 days, while the Premium package is completed in approximately 14 days. We’ll provide a more specific timeline during your free consultation.",
+    answer: "A one-page website is usually ready in 5 working days, the business package in 7 working days, and a school website within 3 days of receiving your details and photos. Other projects get a timeline with their quote.",
     icon: <FaClock className="text-yellow-500 text-3xl mb-4" />
   },
   {

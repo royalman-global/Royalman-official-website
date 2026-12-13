@@ -8,6 +8,8 @@ import BlogPage from './Pages/BlogPage'
 import BlogDetails from './Components/BlogPage/BlogDetails'
 import PrivacyPolicies from './Pages/PrivacyPolicies'
 import ConfirmationPage from './Pages/ConfirmationPage'
+import ProductsPage from './Pages/ProductsPage'
+import ProductPage from './Pages/ProductPage'
 
 
 
@@ -17,6 +19,8 @@ const router = createBrowserRouter(
         <Route index element={<HomePage/>}/>
         <Route path='/termsofservice' element={<TermsAndConditionPage/>}/>
         <Route path='/about' element={<AboutUsPage/>}/>
+        <Route path='/products' element={<ProductsPage/>}/>
+        <Route path='/products/:slug' element={<ProductPage/>}/>
         <Route path='/blog' element={<BlogPage/>}/>
         <Route path='/blog/:slug' element={<BlogDetails/>}/>
         <Route path='/privacypolicy' element={<PrivacyPolicies/>}/>

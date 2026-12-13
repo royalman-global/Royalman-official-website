@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://www.royalmandigitalconcept.com/sitemap.xml
+Sitemap: https://rdc.royalmancloud.com/sitemap.xml

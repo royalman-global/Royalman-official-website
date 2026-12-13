@@ -2,48 +2,72 @@
 <!-- created with www.mysitemapgenerator.com -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.royalmandigitalconcept.com/</loc>
+    <loc>https://rdc.royalmancloud.com/</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.royalmandigitalconcept.com/about</loc>
+    <loc>https://rdc.royalmancloud.com/about</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.royalmandigitalconcept.com/blog</loc>
+    <loc>https://rdc.royalmancloud.com/blog</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.royalmandigitalconcept.com/termsofservice</loc>
+    <loc>https://rdc.royalmancloud.com/termsofservice</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.royalmandigitalconcept.com/privacypolicy</loc>
+    <loc>https://rdc.royalmancloud.com/privacypolicy</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.royalmandigitalconcept.com/blog/intoducing-royalman-digital-concept</loc>
+    <loc>https://rdc.royalmancloud.com/blog/intoducing-royalman-digital-concept</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.royalmandigitalconcept.com/blog/how-to-increase-your-business-revenue</loc>
+    <loc>https://rdc.royalmancloud.com/blog/how-to-increase-your-business-revenue</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.royalmandigitalconcept.com/blog/why-smallbusinesses-needs-a-website</loc>
+    <loc>https://rdc.royalmancloud.com/blog/why-smallbusinesses-needs-a-website</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.royalmandigitalconcept.com/consultationconfirmed</loc>
+    <loc>https://rdc.royalmancloud.com/consultationconfirmed</loc>
     <lastmod>2024-09-05T17:22:00+01:00</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://rdc.royalmancloud.com/products</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rdc.royalmancloud.com/products/royalman-cloud</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rdc.royalmancloud.com/products/royal-inventra</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rdc.royalmancloud.com/products/wealthora-bet</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rdc.royalmancloud.com/products/royal-chat</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rdc.royalmancloud.com/products/royal-vpn</loc>
+    <priority>0.9</priority>
   </url>
 </urlset>

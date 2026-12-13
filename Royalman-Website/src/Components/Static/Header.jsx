@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { MdCancel } from "react-icons/md";
 import { HiMenuAlt2 } from "react-icons/hi";
+import { WHATSAPP_LINK } from "../../Data/contact";
 
 const Header = () => {
   const [mobileNav, setMobileNav] = useState(false);
@@ -43,7 +44,10 @@ const Header = () => {
         <Link to="/about" className="hover:text-brandOne transition duration-300">
           About us
         </Link>
-        <Link to="https://wa.link/ezfpw2" className="hover:text-brandOne transition duration-300">
+        <Link to="/products" className="hover:text-brandOne transition duration-300">
+          Products
+        </Link>
+        <Link to={WHATSAPP_LINK} className="hover:text-brandOne transition duration-300">
           Contact us
         </Link>
         <Link to="/blog" className="hover:text-brandOne transition duration-300">
@@ -102,7 +106,14 @@ const Header = () => {
               About us
             </Link>
             <Link
-              to="https://wa.link/ezfpw2"
+              to="/products"
+              onClick={() => setMobileNav(false)}
+              className="hover:text-brandOne transition duration-300"
+            >
+              Products
+            </Link>
+            <Link
+              to={WHATSAPP_LINK}
               onClick={() => setMobileNav(false)}
               className="hover:text-brandOne transition duration-300"
             >

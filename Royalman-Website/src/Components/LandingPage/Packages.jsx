@@ -1,119 +1,102 @@
 import React from 'react';
-import { FaRegCheckCircle, FaMobileAlt, FaChartLine, FaShoppingCart } from 'react-icons/fa';
-import { PopupButton } from '@typeform/embed-react';
+import { FaRegCheckCircle, FaMobileAlt, FaStore, FaSchool } from 'react-icons/fa';
+import { WHATSAPP_LINK } from '../../Data/contact';
 
+// Prices match royalmancloud.com/services and /school-websites. Change them here when they change there.
 const packages = [
   {
-    title: "Essential",
-    subtitle: "Perfect for Small Businesses or Startups",
-    price: "$500",
+    title: "One-Page Website",
+    subtitle: "A clean site customers can find and trust",
+    price: "₦35,000",
     features: [
-      "Custom Website Design",
-      "Mobile Optimization",
-      "Basic SEO Setup",
-      "Contact Form Integration",
-      "Professional copywriting",
-      "1 Round of Revisions",
-      "Domain and SSL certificate",
-      "30-Day Money-Back Guarantee"
+      "Your services, prices, photos and location",
+      "Designed for phones first",
+      "WhatsApp chat button and click-to-call",
+      "Google Maps location",
+      "Free HTTPS",
+      "2 rounds of changes",
+      "First month of hosting included",
     ],
-    idealFor: "Establishing a professional online presence",
-    buttonText: "Choose Essential",
-    buttonColor: "bg-blue-500 hover:bg-blue-600",
-    icon: <FaMobileAlt className="text-blue-500 text-3xl mb-4" />,
-    typeformId: "ZerjkUzb" // Add your Typeform ID here
+    ready: "Usually ready in 5 working days",
+    icon: FaMobileAlt,
   },
   {
-    title: "Professional",
-    subtitle: "Ideal for Growing Businesses Looking to Expand Online",
-    price: "$700",
+    title: "Get Your Business Online",
+    subtitle: "Website, email, Google Maps and WhatsApp in one",
+    price: "₦55,000",
     features: [
-      "All features in Essential",
-      "Enhanced SEO and Analytics Integration",
-      "Custom Graphics and Imagery",
-      "2 Rounds of Revisions",
-      "Blog Integration",
-      "Social Media Integration",
-      "30-Day Money-Back Guarantee"
+      "Everything in the One-Page Website",
+      "Business email, up to 5 mailboxes",
+      "Google Maps listing",
+      "WhatsApp link and QR code for your shop",
+      "First month of hosting included",
     ],
-    idealFor: "Increased engagement and visibility",
-    buttonText: "Choose Professional",
-    buttonColor: "bg-green-500 hover:bg-green-600",
-    icon: <FaChartLine className="text-green-500 text-3xl mb-4" />,
-    typeformId: "ZerjkUzb" // Add your Typeform ID here
+    ready: "Usually ready in 7 working days",
+    icon: FaStore,
   },
   {
-    title: "Premium",
-    subtitle: "The Ultimate Solution for Businesses Ready to Maximize Online Impact",
-    price: "$1000",
+    title: "School Website",
+    subtitle: "Admissions, news and a website your staff can update",
+    price: "₦150,000",
     features: [
-      "All features in Professional",
-      "Advanced SEO and Performance Optimization",
-      "E-Commerce Functionality (if needed)",
-      "Unlimited Revisions",
-      "Priority Support",
-      "60-Day Post-Launch Support",
-      "30-Day Money-Back Guarantee"
+      "Online admission form",
+      "Admin dashboard and staff accounts",
+      "News, announcements and photo gallery",
+      "Your school's name, crest and colours",
+      "Short training for your staff",
+      "First month of hosting included",
     ],
-    idealFor: "Businesses aiming for top-tier performance and growth",
-    buttonText: "Choose Premium",
-    buttonColor: "bg-red-500 hover:bg-red-600",
-    icon: <FaShoppingCart className="text-red-500 text-3xl mb-4" />,
-    typeformId: "ZerjkUzb" // Add your Typeform ID here
+    ready: "Ready within 3 days of receiving your details",
+    icon: FaSchool,
   },
 ];
+
+const orderLink = (title) =>
+  `${WHATSAPP_LINK}?text=${encodeURIComponent(`Hello Royalman, I want the ${title} package.`)}`;
 
 const Packages = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
       <h2 className="text-3xl font-bold text-center text-gray-800 mb-4">
-        Find the Perfect Package for Your Business—Transform Your Website Today!
+        Website Packages
       </h2>
-      <h3 className="text-xl font-semibold text-center text-gray-600 mb-8">
-        We offer three tailored packages to meet your specific needs. Each package includes everything you need for a high-performing website, with options to fit different goals and budgets.
-      </h3>
+      <p className="text-center text-gray-600 mb-8">
+        One-time prices in naira. After the first month, hosting is ₦2,500 a month. A domain name is paid separately, each year.
+      </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {packages.map((pkg, index) => (
-          <div key={index} className="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center">
-            {pkg.icon}
+        {packages.map(({ icon: Icon, ...pkg }) => (
+          <div key={pkg.title} className="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center text-center">
+            <Icon className="text-brandOne text-3xl mb-4" />
             <h3 className="text-2xl font-bold text-gray-800 mb-2">{pkg.title}</h3>
-            <h4 className="text-lg font-semibold text-gray-600 mb-4">{pkg.subtitle}</h4>
-            <p className="text-xl font-bold text-gray-800 mb-4">{pkg.price}</p>
-            <ul className="list-disc list-inside text-gray-700 mb-4">
-              {pkg.features.map((feature, i) => (
-                <li key={i} className="mb-2 flex items-center">
-                  <FaRegCheckCircle className="text-gray-500 mr-2" />
+            <p className="text-gray-600 mb-4">{pkg.subtitle}</p>
+            <p className="text-3xl font-bold text-brandTwo mb-4">{pkg.price}</p>
+            <ul className="text-left text-gray-700 mb-4 flex-1">
+              {pkg.features.map((feature) => (
+                <li key={feature} className="mb-2 flex items-start">
+                  <FaRegCheckCircle className="text-brandOne mr-2 mt-1 shrink-0" />
                   {feature}
                 </li>
               ))}
             </ul>
-            <p className="text-gray-600 mb-4">{pkg.idealFor}</p>
-
-            {/* PopupButton for Typeform */}
-            <PopupButton  id="ZerjkUzb">
-            <button
-              className={`${pkg.buttonColor} text-white font-bold py-2 px-4 rounded-full shadow-md transition duration-300`}
+            <p className="text-gray-600 mb-4">{pkg.ready}</p>
+            <a
+              href={orderLink(pkg.title)}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-brandOne hover:bg-brandTwo text-white font-bold py-2 px-6 rounded-full shadow-md transition duration-300"
             >
-              {pkg.buttonText}
-            </button>
-            </PopupButton>
-           
-            
+              Order on WhatsApp
+            </a>
           </div>
         ))}
       </div>
-      <div className="text-center mt-12">
-        <h4 className="text-lg font-semibold text-gray-800 mb-4">
-          Ready to Elevate Your Online Presence? Choose the Package That’s Right for You and Get Started Today.
-        </h4>
-       <PopupButton id="ZerjkUzb" >
-       <button className="bg-brandOne hover:bg-brandTwo text-white font-bold py-3 px-6 rounded-full shadow-md transition duration-300">
-            Start Your Order
-          </button>
-       </PopupButton>
-          
-       
-      </div>
+      <p className="text-center mt-10 text-gray-700">
+        Need an online shop, a mobile app or something else?{" "}
+        <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="text-brandTwo font-bold underline">
+          Ask us for a quote
+        </a>
+        .
+      </p>
     </div>
   );
 };
