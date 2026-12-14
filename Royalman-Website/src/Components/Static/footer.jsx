@@ -20,7 +20,7 @@ const Footer = () => (
       <div>
         <p className="font-display text-2xl font-bold">Royalman Digital Concept</p>
         <p className="mt-3 text-white/75">Software and websites for Nigerian businesses. CAC BN 8040965.</p>
-        <p className="mt-3 text-white/75">Office: Angwan Lamu Junction, vi und Ado, Karu, Nasarawa State, Nigeria.</p>
+        <p className="mt-3 text-white/75">Office: Angwan Lamu Junction, Ado, Karu, Nasarawa State, Nigeria.</p>
       </div>
       <div>
         <h2 className="mb-4 font-bold">Products</h2>
