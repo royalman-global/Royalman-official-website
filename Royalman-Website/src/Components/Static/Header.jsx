@@ -27,7 +27,7 @@ const Header = () => {
       <div aria-hidden="true" className="h-[3px] bg-gradient-to-r from-brandOne via-brandTwo to-ink" />
       <div className="wrap flex h-[76px] items-center justify-between gap-4">
         <Link to="/" aria-label="Royalman Digital Concept, home" className="flex shrink-0 items-center gap-3">
-          <img src="/logo.png" alt="" width="77" height="52" className="h-[52px] w-auto" />
+          <img src="/logo.png" alt="" width="52" height="52" className="h-[52px] w-auto" />
           <span className="border-l border-line pl-3 leading-none">
             <span className="block font-display text-[21px] font-extrabold tracking-tight text-brandTwo">Royalman</span>
             <span className="mt-1 block text-[12.5px] font-medium text-slate">Digital Concept</span>
